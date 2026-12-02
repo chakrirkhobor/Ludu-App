@@ -77,9 +77,9 @@ export function Dice({
         <Pips n={face} />
       </button>
       <p className="dice-num" aria-live="polite">
-        {value && !rolling ? value : "·"}
-      </p>
-      <p className="dice-caption">{label}</p>
+  {value && !rolling ? value : "·"}
+</p>
+<p className="dice-caption">{label}</p>
     </div>
   );
 }
