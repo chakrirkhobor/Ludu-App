@@ -202,7 +202,7 @@ function Play({ match }: { match: MatchState }) {
                   <div key={seat} className="pill" data-active={seat === color && match.phase !== "over"}>
                     <span className="swatch" data-color={seat} />
                     <b>{match.names[seat]}</b>
-                    <span className="dots" aria-label={`${done} ${copy.finished}`}>
+                    <span className="dots" aria-label={`${done}/4 ${copy.finished}`}>
                       {match.tokens
                         .filter((token) => token.color === seat)
                         .map((token) => (
@@ -211,6 +211,7 @@ function Play({ match }: { match: MatchState }) {
                             className={token.pos === 56 ? "dot home" : token.pos >= 0 ? "dot out" : "dot"}
                           />
                         ))}
+                      <em className="guti-count">{done}/4</em>
                     </span>
                   </div>
                 );
