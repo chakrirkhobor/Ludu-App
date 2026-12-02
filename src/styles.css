@@ -421,21 +421,20 @@
 }
 
 .guti-count {
-  margin-left: 0.2rem;
+  margin-left: auto;
+  flex: none;
   font-style: normal;
-  font-size: 0.78rem;
+  font-size: 1rem;
   font-weight: 700;
+  letter-spacing: 0.02em;
   color: var(--color-brass-2);
   font-variant-numeric: tabular-nums;
 }
 
-.guti-count {
-  margin-left: 0.2rem;
-  font-style: normal;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--color-brass-2);
-  font-variant-numeric: tabular-nums;
+.dice-svg {
+  width: 78%;
+  height: 78%;
+  display: block;
 }
 
 .dice {
@@ -476,14 +475,6 @@
   box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.25);
 }
 
-.pip {
-  width: 100%;
-  height: 100%;
-  border-radius: 999px;
-  background: var(--color-ink);
-  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.25);
-}
-
 .pip-off {
   visibility: hidden;
 }
@@ -494,24 +485,6 @@
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--color-ivory-2);
-}
-
-.dice-num {
-  display: block;
-  font-size: 1.35rem;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--color-brass-2);
-  font-variant-numeric: tabular-nums;
-}
-
-.dice-num {
-  display: block;
-  font-size: 1.35rem;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--color-brass-2);
-  font-variant-numeric: tabular-nums;
 }
 
 .sheet-back {

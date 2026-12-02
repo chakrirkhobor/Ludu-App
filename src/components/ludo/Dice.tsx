@@ -1,25 +1,25 @@
 import { useEffect, useRef, useState } from "react";
 
-const PIPS: Record<number, Array<[number, number]>> = {
-  1: [[1, 1]],
-  2: [[0, 2], [2, 0]],
-  3: [[0, 2], [1, 1], [2, 0]],
-  4: [[0, 0], [0, 2], [2, 0], [2, 2]],
-  5: [[0, 0], [0, 2], [1, 1], [2, 0], [2, 2]],
-  6: [[0, 0], [0, 1], [0, 2], [2, 0], [2, 1], [2, 2]],
+const PIP_INDEX: Record<number, number[]> = {
+  1: [4],
+  2: [2, 6],
+  3: [0, 4, 8],
+  4: [0, 2, 6, 8],
+  5: [0, 2, 4, 6, 8],
+  6: [0, 2, 3, 5, 6, 8],
 };
 
 function Pips({ n }: { n: number }) {
-  const spots = PIPS[n] ?? PIPS[1];
+  const on = new Set(PIP_INDEX[n] ?? PIP_INDEX[1]);
   return (
-    <span className="dice-pips" aria-hidden>
+    <svg className="dice-svg" viewBox="0 0 60 60" aria-hidden>
       {Array.from({ length: 9 }, (_, index) => {
-        const row = Math.floor(index / 3);
+        if (!on.has(index)) return null;
         const col = index % 3;
-        const on = spots.some(([c, r]) => c === col && r === row);
-        return <span key={index} className={on ? "pip" : "pip pip-off"} />;
+        const row = Math.floor(index / 3);
+        return <circle key={index} cx={12 + col * 18} cy={12 + row * 18} r="6.4" fill="#1c120c" />;
       })}
-    </span>
+    </svg>
   );
 }
 
@@ -76,10 +76,7 @@ export function Dice({
       >
         <Pips n={face} />
       </button>
-      <p className="dice-num" aria-live="polite">
-  {value && !rolling ? value : "·"}
-</p>
-<p className="dice-caption">{label}</p>
+      <p className="dice-caption">{label}</p>
     </div>
   );
 }
